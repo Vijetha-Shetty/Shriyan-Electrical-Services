@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Requests | Shriyan Electrical Services</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f6f9;
+        }
+        .header {
+            background: linear-gradient(135deg, #007bff, #00d4ff);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h2 {
+            margin: 0;
+        }
+        .header nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .header nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+        .requests-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .requests-table th, .requests-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .requests-table th {
+            background: #007bff;
+            color: white;
+        }
+        .requests-table tr:hover {
+            background: #f1f7ff;
+        }
+        .status {
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .status.Pending { background: #fff3cd; color: #856404; }
+        .status["In Progress"] { background: #cce5ff; color: #004085; }
+        .status.Done { background: #d4edda; color: #155724; }
+        select.status-select {
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+        }
+        input.amount-input {
+            width: 90px;
+            padding: 0.3rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-left: 5px;
+        }
+        button.update-btn {
+            padding: 0.3rem 0.7rem;
+            border: none;
+            border-radius: 4px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        button.update-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <h2>Admin Dashboard</h2>
+    <nav>
+        <a th:href="@{/admin/logout}">Logout</a>
+    </nav>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+    <table class="requests-table">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Location</th>
+            <th>Message</th>
+            <th>Preferred Time</th>
+            <th>Amount</th>   <!-- moved before Status -->
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody th:each="req : ${requests}">
+        <tr>
+            <td th:text="${req.name}">John Doe</td>
+            <td th:text="${req.email}">john@email.com</td>
+            <td th:text="${req.phoneNumber}">9876543210</td>
+            <td th:text="${req.location}">Bangalore</td>
+            <td th:text="${req.message}">Need wiring check</td>
+            <td th:text="${req.availableTime}">Tomorrow 5PM</td>
+
+            <!-- If status is Done or Rejected, show read-only row -->
+            <th:block th:if="${req.status == 'Done' or req.status == 'Rejected'}">
+                <td th:text="${req.amount}">1000</td>
+                <td><span th:text="${req.status}"
+                          th:class="'status ' + ${req.status}">Done</span></td>
+                <td>-</td>
+            </th:block>
+
+            <!-- Else show editable form -->
+            <th:block th:unless="${req.status == 'Done' or req.status == 'Rejected'}">
+                <form th:action="@{/admin/requests/{id}/status(id=${req.id})}" method="post">
+                    <td>
+                        <input type="number" name="amount" step="0.01"
+                               th:value="${req.amount}" required />
+                    </td>
+
+                    <td>
+                        <select name="status" class="status-select">
+                            <option th:selected="${req.status == 'Pending'}">Pending</option>
+                            <option th:selected="${req.status == 'In Progress'}">In Progress</option>
+                            <option th:selected="${req.status == 'Done'}">Done</option>
+                            <option th:selected="${req.status == 'Rejected'}">Rejected</option>
+                        </select>
+                    </td>
+
+                    <td>
+                        <button type="submit" class="update-btn">Update</button>
+                    </td>
+                </form>
+            </th:block></tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${title}">Shriyan Electrical</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+</head>
+<header th:fragment="siteHeader">
+  <div class="logo">
+    <img src="/images/logo.png" alt="Shriyan Electrical Logo">
+    <span>Shriyan Electrical Services</span>
+  </div>
+  <nav class="navbar">
+    <ul class="nav-links">
+      <li th:classappend="${activePage == 'home'} ? 'active'">
+        <a th:href="@{/}">Home</a>
+      </li>
+      <li th:classappend="${activePage == 'services'} ? 'active'">
+        <a th:href="@{/services}">Services</a>
+      </li>
+      <li th:classappend="${activePage == 'contact'} ? 'active'">
+        <a th:href="@{/contact}">Contact</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+</html>

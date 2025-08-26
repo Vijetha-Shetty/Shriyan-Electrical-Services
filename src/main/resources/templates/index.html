@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home | Shriyan Electrical Services</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+</head>
+<body>
+
+<!-- Header -->
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<main class="home-content">
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>⚡ Need to speak with an Electrician?</h1>
+        <p>Your trusted partner for safe, reliable, and affordable electrical solutions.</p>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <h2>A Full Service Experience</h2>
+        <p>
+            We’re not just electricians – we’re your neighbors.
+            <strong>Shriyan Electrical Service</strong> is passionate about keeping your lights on, your home safe, and your business running smoothly.
+        </p>
+        <p>
+            Whether it’s fixing a faulty switch, upgrading your wiring, or setting up energy-efficient systems, we’re here to help with a smile.
+            We believe in <strong>honest advice</strong>, <strong>fair pricing</strong>, and <strong>lasting relationships</strong>.
+        </p>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <h2>Our Expertise</h2>
+        <div class="service-cards">
+            <div class="service-card">
+                <img src="/images/repairs.png" alt="Electrical Repairs">
+                <h3>Electrical Repairs & Maintenance</h3>
+                <p>Quick fixes and long-term solutions to keep your home and office safe.</p>
+            </div>
+            <div class="service-card">
+                <img src="/images/wiring.png" alt="House Wiring">
+                <h3>House Wiring & Rewiring</h3>
+                <p>Professional wiring for safety, efficiency, and reliability.</p>
+            </div>
+            <div class="service-card">
+                <img src="/images/installation.png" alt="New Installation">
+                <h3>New Installations</h3>
+                <p>Fans, lights, switchboards, and modern electrical fittings – installed with care.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<div th:replace="fragments/footer :: siteFooter"></div>
+
+</body>
+</html>

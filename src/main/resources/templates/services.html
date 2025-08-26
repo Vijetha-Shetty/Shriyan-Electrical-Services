@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Services | Shriyan Electrical Services</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <style>
+        .services-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+        }
+        .services-container h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .service-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            position: relative;
+        }
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin: 15px 0 10px;
+            color: #333;
+        }
+        .service-card p {
+            font-size: 1rem;
+            color: #555;
+            padding: 0 15px 50px; /* leave space for hover button */
+        }
+        .service-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Book Now button (hidden by default) */
+        .book-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(30px);
+            opacity: 0;
+            padding: 12px 20px;
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* Show on hover */
+        .service-card:hover .book-btn {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .book-btn:hover {
+            background: #219150;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<main>
+    <section class="services-container">
+        <h2>⚡ Our Services ⚡</h2>
+        <div class="services-grid">
+
+            <!-- Service 1 -->
+            <div class="service-card">
+                <img src="/images/repairs.png" alt="Electrical Repairs">
+                <h3>Electrical Repairs</h3>
+                <p>Quick fixes for power failures, short circuits, and faulty wiring with guaranteed safety.</p>
+                <a th:href="@{/contact}"><button class="book-btn">Book Now</button></a>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+                <img src="/images/installation.png" alt="Lighting Installation">
+                <h3>Lighting Installation</h3>
+                <p>Brighten your home & office with modern lighting solutions – LED, decorative, and outdoor lights.</p>
+                <a th:href="@{/contact}"><button class="book-btn">Book Now</button></a>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+                <img src="/images/wiring.png" alt="Maintenance Services">
+                <h3>Maintenance Services</h3>
+                <p>Keep your electrical systems safe and efficient with regular checkups & preventive care.</p>
+                <a th:href="@{/contact}"><button class="book-btn">Book Now</button></a>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card">
+                <img src="/images/wiring.jpg" alt="Residential & Commercial Wiring">
+                <h3>Wiring & Rewiring</h3>
+                <p>Professional wiring & rewiring services for homes, offices, and large-scale buildings.</p>
+                <a th:href="@{/contact}"><button class="book-btn">Book Now</button></a>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-card">
+                <img src="/images/new-installation.jpg" alt="New Installation">
+                <h3>New Installations</h3>
+                <p>Fans, switchboards, appliances & all types of electrical setups installed safely.</p>
+                <a th:href="@{/contact}"><button class="book-btn">Book Now</button></a>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="service-card">
+                <img src="/images/emergency.jpg" alt="Emergency Support">
+                <h3>Emergency Support</h3>
+                <p>24/7 emergency electrical assistance whenever you need us the most.</p>
+                <a th:href="@{/contact}"><button class="book-btn">Book Now</button></a>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<div th:replace="fragments/footer :: siteFooter"></div>
+
+</body>
+</html>

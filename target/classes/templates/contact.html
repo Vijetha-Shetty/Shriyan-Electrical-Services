@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Contact Us | Shriyan Electrical Services</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .contact-header {
+      text-align: center;
+      background: linear-gradient(135deg, #007bff, #00d4ff);
+      color: white;
+      padding: 3rem 1rem;
+    }
+    .contact-header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+    }
+    .contact-header p {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem;
+      flex-wrap: wrap;
+    }
+    .action-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 2rem;
+      width: 250px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .action-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+    .action-card h3 {
+      margin-top: 1rem;
+      color: #007bff;
+    }
+    .action-card p {
+      font-size: 0.95rem;
+      color: #666;
+    }
+    .appointment-form {
+      display: none;
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .appointment-form.active {
+      display: block;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .appointment-form h2 {
+      margin-bottom: 1rem;
+      color: #007bff;
+    }
+    .appointment-form input, .appointment-form textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    .appointment-form button {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .appointment-form button:hover {
+      background: #0056b3;
+    }
+    .cancel-btn {
+      background: #ccc;
+      margin-left: 1rem;
+    }
+    /* Success Message Card */
+    .success-card {
+      display: none;
+      max-width: 400px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #e6ffed;
+      border: 1px solid #28a745;
+      border-radius: 12px;
+      text-align: center;
+      color: #155724;
+      font-size: 1.1rem;
+      font-weight: bold;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<main>
+  <!-- Contact Header -->
+  <section class="contact-header">
+    <h1>Contact Us</h1>
+    <p>Fast, reliable, and professional solutions for your electrical problems.</p>
+  </section>
+
+  <!-- Action Options -->
+  <section class="actions">
+    <div class="action-card" onclick="window.location.href='tel:+919876543210'">
+      📞
+      <h3>Call Now</h3>
+      <p>Speak with us directly for urgent issues.</p>
+    </div>
+    <div class="action-card" onclick="window.location.href='mailto:shriyanservices@email.com'">
+      📧
+      <h3>Email Us</h3>
+      <p>Send us your queries anytime, we’ll respond quickly.</p>
+    </div>
+    <div class="action-card" onclick="showForm()">
+      📅
+      <h3>Schedule Appointment</h3>
+      <p>Book a convenient time for our technician to visit.</p>
+    </div>
+  </section>
+
+  <!-- Appointment Form -->
+  <section id="appointmentForm" class="appointment-form">
+    <h2>Schedule an Appointment</h2>
+    <form id="scheduleForm" th:action="@{/contact}" method="post" th:object="${customerRequest}">
+      <input type="text" th:field="*{name}" placeholder="Your Name" required>
+      <input type="email" th:field="*{email}" placeholder="Your Email" required>
+      <input type="tel" th:field="*{phoneNumber}" placeholder="Phone Number" required>
+      <input type="text" th:field="*{location}" placeholder="Location" required>
+      <input type="text" th:field="*{pinCode}" placeholder="Pin Code" required>
+      <textarea th:field="*{message}" rows="4" placeholder="Message / Problem" required></textarea>
+      <!-- <input type="datetime-local" th:field="*{availableTime}" placeholder="Preferred Time Slot" required> -->
+      <label for="availableTime">Preferred Time Slot:</label>
+      <input type="datetime-local" id="availableTime" th:field="*{availableTime}" required>
+
+      <button type="submit">Schedule</button>
+      <button type="button" class="cancel-btn" onclick="hideForm()">Cancel</button>
+    </form>
+
+  </section>
+
+  <!-- Success Card -->
+  <div th:if="${success}" class="success-card" id="successCard">
+    ✅ Thank you! We have received your request.<br>
+    Our team will get back to you shortly.
+  </div>
+</main>
+
+<!-- Footer -->
+<div th:replace="fragments/footer :: siteFooter"></div>
+
+<script>
+  function showForm() {
+    document.getElementById("appointmentForm").classList.add("active");
+  }
+
+  function hideForm() {
+    document.getElementById("appointmentForm").classList.remove("active");
+  }
+
+  // Show success message if request is saved
+  window.addEventListener("DOMContentLoaded", () => {
+    let successCard = document.getElementById("successCard");
+    if (successCard) {
+      successCard.style.display = "block";
+      setTimeout(() => {
+        successCard.style.display = "none";
+      }, 3000);
+    }
+  });
+</script>
+
+</body>
+</html>
